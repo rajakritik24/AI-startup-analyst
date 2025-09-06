@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "startup-analyst-pipeline"
+version = "0.1.0"
+description = "Data extraction pipeline for pitch decks using Gemini."
+requires-python = ">=3.8"
+dependencies = [
+    "google-generativeai==0.8.5",
+    "pymupdf==1.26.4",
+    "python-dotenv",
+    "numpy",
+    "google-api-python-client==2.181.0",
+    "google-auth==2.40.3",
+    "Pillow==11.3.0"
+]
+
+[project.optional-dependencies]
+dev = []
