@@ -1,0 +1,132 @@
+[
+    {
+        "startup_name": "Blocks",
+        "summary": "Blocks is a B2B SaaS platform that helps SME leaders make better, faster decisions by building robust financial models and plans without needing spreadsheets or expensive finance experts. It uses a powerful modeling engine and AI to automate the process.",
+        "founders": "Simon, the founder and CEO, is an early employee of the enterprise planning software Anaplan. The founding team includes Simon, a product manager, and a designer. Other key team members mentioned are Matt, a chartered accountant, and Rob and Mike, who are leading the product build.",
+        "problem_statement": "Business leaders, particularly in SMEs, lose hours on complex spreadsheets for financial planning. They often cannot afford finance experts, leading to poor quality models, wasted time, and bad decisions. The process of building a financial model is described as time-consuming and a 'big rip-off'.",
+        "solution": "A SaaS platform with a flexible and powerful modeling engine that automates financial model creation. Users can select a template from a marketplace, customize it through an intuitive interface, or use AI to automatically generate a financial model from their website data within minutes.",
+        "funding": {
+            "raised": "Over 600,000",
+            "seeking": "200,000 to reach an 800,000 target"
+        },
+        "market": {
+            "size": "Over 5 million companies in their target SME market, representing a $5 billion opportunity.",
+            "traction": "Launched in February, they have over 1,000 users who have built over 1,200 models. The company is currently pre-revenue and plans to launch paid tiers in September, targeting 100k in ARR by Q1 of the next year."
+        },
+        "risks": [
+            "Competition from spreadsheets, especially as they become smarter with AI enhancements like Microsoft Co-pilot.",
+            "Being pre-revenue, the pricing model and willingness of users to convert to paid plans are not yet validated.",
+            "Effectively reaching and acquiring customers in the large, fragmented SME market could be a challenge."
+        ],
+        "key_insights": [
+            "The core IP is a highly performant modeling engine that was spun out from the founder's previous company.",
+            "The founding team has deep industry expertise from Anaplan, a major player in enterprise planning software.",
+            "A key differentiator is an AI feature that can generate a financial model directly from a company's website, significantly reducing user onboarding time.",
+            "They are employing a freemium model to attract a large base of spreadsheet users and reduce friction for adoption."
+        ]
+    },
+    {
+        "startup_name": "Elephantech",
+        "summary": "Elephantech provides a sustainable and cost-competitive manufacturing process for Printed Circuit Boards (PCBs). Their patented 'pure additive method' uses inkjet printing of metal nanoparticles, drastically reducing waste, energy consumption, and water usage compared to traditional methods.",
+        "founders": "The company was founded in 2014. The team includes a CEO and CTO with expertise in marketing and technology, and they have hired talent from major Japanese companies in printing, chemicals, and substrate technology.",
+        "problem_statement": "Conventional PCB manufacturing is unsustainable, causing significant CO2 emissions, massive water waste, and reliance on rare materials sourced from a few specific countries, creating regional and supply chain risks.",
+        "solution": "A 'pure additive' manufacturing process that uses inkjet printers to print metal nanoparticles only where needed on a substrate. This method reduces copper consumption by 70%, the carbon footprint by 75%, and water usage by 95% compared to traditional subtractive manufacturing.",
+        "funding": {
+            "raised": "Not mentioned.",
+            "seeking": "Seeking partnerships with European customers and investment from Corporate Venture Capital (CVC)."
+        },
+        "market": {
+            "size": "The global Printed Circuit Board (PCB) market is almost $70 billion.",
+            "traction": "The technology is beyond the lab stage. They have a mass production plant in Japan and are already shipping in volume to Japanese customers. They are now targeting European customers."
+        },
+        "risks": [
+            "The pitch was unclear and rushed, which could hinder their ability to communicate their value proposition to international investors and partners.",
+            "Scaling a hardware manufacturing business internationally is capital-intensive and presents significant logistical challenges.",
+            "Competition from established, low-cost Asian PCB manufacturers is intense."
+        ],
+        "key_insights": [
+            "Their technology is protected by a global patent.",
+            "The massive environmental benefits (75% less CO2, 95% less water) are a strong competitive advantage, especially in markets with a focus on sustainability like Europe.",
+            "The process is simpler and uses less material, allowing them to be cost-competitive with traditional methods.",
+            "They have already proven the technology at scale with a mass production facility in Japan."
+        ]
+    },
+    {
+        "startup_name": "IA Labs",
+        "summary": "IA Labs (Inclusion and Accessibility Labs) is a SaaS platform that makes websites and mobile apps accessible to people with disabilities. The solution automatically scans digital products, reports on compliance with accessibility standards (WCAG), and provides tools for both developers and users to fix and report issues.",
+        "founders": "The founder and CEO is Karen Amani, who is also the CTO of the National Council for the Blind in Ireland. Karen is legally blind and has direct personal experience with the problem. The team also includes a CTO, Neil, and a head of digital accessibility, Fortell Ruleman.",
+        "problem_statement": "The digital world is largely inaccessible, with only 1% of the top million websites meeting accessibility standards. This excludes the 1.6 billion people with disabilities from online services, commerce, and employment opportunities.",
+        "solution": "A SaaS solution that automatically scans digital assets to ensure they meet the WCAG accessibility standard. It provides a progress report, a proprietary 'inclusion score', and shows developers the exact code to fix. It also includes a free tool for users with disabilities to report issues, with the data feeding into an ML model.",
+        "funding": {
+            "raised": "Not mentioned. The company is currently profitable.",
+            "seeking": "Not mentioned."
+        },
+        "market": {
+            "size": "Globally, 1.6 billion people have a disability, controlling an estimated $13 trillion in wealth. The upcoming 2025 European Accessibility Act will make digital accessibility a legal requirement for most businesses in Europe.",
+            "traction": "The company is already profitable, generating over 700k in revenue from a manual service model, and is on track for 900k this year. They have over 150 clients, including two major Irish financial institutions. The automated SaaS platform is launching in six weeks with a built-in pipeline of customers."
+        },
+        "risks": [
+            "Successfully transitioning a profitable, service-based business to a scalable SaaS model presents challenges in customer conversion and platform adoption.",
+            "Competition exists, including one competitor that has raised $56 million.",
+            "Dependence on regulatory enforcement (like the European Accessibility Act) to drive mass market adoption."
+        ],
+        "key_insights": [
+            "The founder's personal experience with the problem provides authentic insights, deep empathy, and strong credibility.",
+            "The 2025 European Accessibility Act creates a massive regulatory tailwind, shifting digital accessibility from a 'nice-to-have' to a legal necessity.",
+            "They have successfully de-risked the business by proving market demand and achieving profitability with a manual service, creating a warm customer base for their SaaS launch.",
+            "Their machine learning model is uniquely built on direct feedback from people with disabilities, a differentiator from competitors who admitted to 'getting it wrong'."
+        ]
+    },
+    {
+        "startup_name": "MyMoney",
+        "summary": "MyMoney is a biometric payment system enabling users to pay with their fingerprint. By partnering with major Point-of-Sale (POS) terminal manufacturers, they aim to provide a more secure, inclusive, and faster alternative to cash, cards, and mobile payments.",
+        "founders": "The presenter is Greta, the CMO. The company states it has a 'world-leading core team' with extensive experience in payments and biometrics, including a CEO, CFO, CBO, and CTO.",
+        "problem_statement": "Current payment systems are vulnerable to fraud, with global card fraud costing $29 billion annually. Additionally, 1.7 billion people are financially excluded due to being unbanked or lacking access to technology like smartphones.",
+        "solution": "A payment platform that uses FBI-certified fingerprint readers embedded in POS terminals. Users download an app, connect their payment methods, and register their fingerprint to pay with a touch. The system includes liveness detection for security and is designed to be fast, private, and accessible.",
+        "funding": {
+            "raised": "Not mentioned.",
+            "seeking": "2 million for their seed round."
+        },
+        "market": {
+            "size": "The mobile payments market is projected to grow fourfold in the next four years. They also aim to address the 1.7 billion unbanked population.",
+            "traction": "The company is pre-launch but has secured exclusive partnerships with major POS producers like PAX and skidata. They have a launch agreement in Italy with Poste Italiane, which will deploy 60,000 terminals with MyMoney's software. Their solution is patented."
+        },
+        "risks": [
+            "Overcoming the dual adoption hurdle of convincing both merchants to upgrade hardware and consumers to trust and use a new biometric payment method.",
+            "Intense competition from tech giants like Apple, Google, and Amazon who have massive user bases and existing payment ecosystems.",
+            "Any security breach involving biometric data would be catastrophic for the company's reputation and viability.",
+            "The claim to serve the 'unbanked' is not fully substantiated, as the primary flow requires linking an existing bank account."
+        ],
+        "key_insights": [
+            "A strong go-to-market strategy based on exclusive partnerships with major POS hardware manufacturers, which helps solve the distribution challenge.",
+            "The launch partnership with Poste Italiane for 60,000 terminals in Italy provides a significant initial scale.",
+            "Focusing on fingerprint technology may offer advantages in cost, speed, and privacy compared to facial or palm vein recognition used by competitors.",
+            "The business model shows long-term ambition, planning to evolve from a transaction fee model into a virtual bank."
+        ]
+    },
+    {
+        "startup_name": "Platform 55",
+        "summary": "Platform 55 is a B2B SaaS platform helping companies improve talent retention and support diversity & inclusion. It provides a comprehensive digital solution for employees and managers navigating key life events, such as parenthood, fertility journeys, and menopause.",
+        "founders": "The co-founders are Tracy Gunn and Michelle O'Keefe. Tracy has two decades of experience in HR. Michelle has firsthand experience of the challenges of being a senior leader and a parent.",
+        "problem_statement": "Companies are losing valuable talent and facing skills shortages because they fail to support employees through major life events. This leads to high attrition costs (e.g., \u20ac120k to replace one employee), decreased productivity, and gender inequality at senior levels. Most managers feel unequipped for these conversations.",
+        "solution": "A scalable digital platform that provides employees with resources, content, and expert support for life events from fertility to elder care. The platform also includes training and coaching for managers and a diagnostic tool to track and measure a company's inclusivity progress over time.",
+        "funding": {
+            "raised": "The company is self-funded to date.",
+            "seeking": "Seeking investment to fuel international expansion, grow the team, and develop the tech platform."
+        },
+        "market": {
+            "size": "The total addressable market is estimated at $2.6 billion.",
+            "traction": "In two years, the bootstrapped company has supported 30,000 employees across EMEA and the US. They are on track for \u20ac480k in revenue this year, with 247% year-on-year growth. They have 100% client renewal and an NPS of 9.2. Clients include KPMG, Qualtrics, and AXA."
+        },
+        "risks": [
+            "The market is fragmented, with competition potentially emerging from various point solutions (e.g., a menopause-only app, a fertility benefits provider).",
+            "As an HR/employee benefit, the platform could be vulnerable to budget cuts during economic downturns if not clearly positioned as a solution with strong ROI."
+        ],
+        "key_insights": [
+            "Strong founder-market fit, combining deep HR expertise with personal, lived experience of the problem.",
+            "Impressive traction for a bootstrapped company, with major enterprise clients like KPMG and AXA, 100% renewal, and strong revenue growth.",
+            "The comprehensive 'platform' approach covering a wide range of life events is a key differentiator in a fragmented market, making it a one-stop-shop for enterprise clients.",
+            "The dual focus on both employee support and manager training addresses the problem holistically and increases the solution's effectiveness and stickiness."
+        ]
+    }
+]
