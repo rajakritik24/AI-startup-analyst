@@ -14,11 +14,15 @@ dependencies = [
     "numpy",
     "google-api-python-client==2.181.0",
     "google-auth==2.40.3",
-    "Pillow==11.3.0"
+    "Pillow==11.3.0",
+    "langchain",
+    "llama-index",
+    "langchain-openai",
+    "langchain-google-genai"
 ]
 
 [project.optional-dependencies]
-dev = []
+dev = ["ipykernel"]
 
 [tool.setuptools.packages.find]
 exclude = ["results*", "transcripts*", "pitch_decks_data*"]

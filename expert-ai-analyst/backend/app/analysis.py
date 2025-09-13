@@ -4,6 +4,8 @@ import json
 import google.generativeai as genai
 from dotenv import load_dotenv
 from typing import List, Dict, Any
+import time
+import functools
 
 load_dotenv()
 
@@ -15,12 +17,35 @@ try:
 except KeyError:
     raise Exception("Error: GOOGLE_API_KEY environment variable not set or empty.")
 
+def retry_with_backoff(retries=5, backoff_in_seconds=2):
+    """
+    Decorator for retrying a function with exponential backoff.
+    """
+    def rwb(f):
+        @functools.wraps(f)
+        def wrapper(*args, **kwargs):
+            x = 0
+            while True:
+                try:
+                    return f(*args, **kwargs)
+                except Exception as e:
+                    if x == retries:
+                        raise e
+                    else:
+                        sleep = backoff_in_seconds * 2 ** x
+                        print(f"Error in {f.__name__}: {e}. Retrying in {sleep} seconds.")
+                        time.sleep(sleep)
+                        x += 1
+        return wrapper
+    return rwb
+
+@retry_with_backoff()
 def extract_insights_from_text(text_content: str) -> List[Dict[str, Any]]:
     """
     Analyzes text content using Google's Gemini model to extract details for all startups.
     """
     print("--- Sending request to Gemini API for multi-startup analysis ---")
-    model = genai.GenerativeModel('gemini-2.5-pro')
+    model = genai.GenerativeModel('gemini-1.5-pro')
 
     prompt = f'''
     You are an expert AI analyst. Analyze the following transcript of a startup pitch competition.

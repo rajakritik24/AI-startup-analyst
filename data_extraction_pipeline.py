@@ -6,6 +6,8 @@ import fitz  # PyMuPDF
 import google.generativeai as genai
 from dotenv import load_dotenv
 from PIL import Image
+import time
+import functools
 
 # Load environment variables from .env file
 load_dotenv()
@@ -16,6 +18,28 @@ def configure_gemini():
     if not api_key:
         raise ValueError("GOOGLE_API_KEY not found. Please set it in a .env file.")
     genai.configure(api_key=api_key)
+
+def retry_with_backoff(retries=5, backoff_in_seconds=5):
+    """
+    Decorator for retrying a function with exponential backoff.
+    """
+    def rwb(f):
+        @functools.wraps(f)
+        def wrapper(*args, **kwargs):
+            x = 0
+            while True:
+                try:
+                    return f(*args, **kwargs)
+                except Exception as e:
+                    if x == retries:
+                        raise e
+                    else:
+                        sleep = backoff_in_seconds * 2 ** x
+                        print(f"Error in {f.__name__}: {e}. Retrying in {sleep} seconds.")
+                        time.sleep(sleep)
+                        x += 1
+        return wrapper
+    return rwb
 
 def pdf_to_images(pdf_path: str):
     """Converts each page of a PDF into a list of PIL Images."""
@@ -30,10 +54,11 @@ def pdf_to_images(pdf_path: str):
     doc.close()
     return images
 
+@retry_with_backoff()
 def generate_table_of_contents(page_images: list):
     """Stage 1: Use Gemini to generate a table of contents for the document."""
     print("\nStage 1: Generating Table of Contents...")
-    model = genai.GenerativeModel('gemini-2.5-pro')
+    model = genai.GenerativeModel('gemini-2.0-flash')
 
     prompt = """
     You are a document analysis expert. Your task is to create a table of contents for this pitch deck.
@@ -53,35 +78,52 @@ def generate_table_of_contents(page_images: list):
         toc = json.loads(cleaned_response)
         print("Successfully generated Table of Contents:")
         print(json.dumps(toc, indent=2))
+        with open('results/TOC.json', 'w') as f:
+            json.dump(toc, f, indent=2)
         return toc
     except (json.JSONDecodeError, Exception) as e:
         print(f"Error generating or parsing Table of Contents: {e}")
         print(f"Model response was: {response.text if 'response' in locals() else 'No response'}")
         return None
 
+@retry_with_backoff()
 def extract_topic_data(topic: str, page_images: list):
     """Stage 2: Extract detailed information for a specific topic from its relevant pages."""
-    model = genai.GenerativeModel('gemini-2.5-pro')
+    model = genai.GenerativeModel('gemini-2.0-flash')
 
     prompt = f"""
     You are a startup analyst. Analyze the following pages which are known to be about the topic: '{topic}'.
     Synthesize all information from these pages to provide a complete and detailed summary for this section.
     Present the information in a clear, well-structured format. If it's a list (like team members or competitors), use bullet points.
+    Be very specific when generating the response, dont include texts like 'Here is the breakdown' or 'being an AI agent'. Always refer
+    to the {topic} and provide the accureate responses. 
     """
 
     content = [prompt] + page_images
     response = model.generate_content(content)
     return response.text
 
+@retry_with_backoff()
 def generate_embeddings(text: str, task_type: str = "RETRIEVAL_DOCUMENT"):
     """Generates embeddings for the given text."""
     model = "models/text-embedding-004"
     embedding = genai.embed_content(model=model, content=text, task_type=task_type)
     return embedding['embedding']
 
+def json_to_markdown(data: dict) -> str:
+    """Converts a dictionary to a Markdown string."""
+    markdown_string = ""
+    for key, value in data.items():
+        markdown_string += f"## {key.replace('_', ' ').title()}\n\n"
+        markdown_string += f"{value}\n\n"
+    return markdown_string
+
 def process_pitch_deck(pdf_path: str):
     """Main function to orchestrate the new two-stage pitch deck processing pipeline."""
     print(f"Processing pitch deck: {pdf_path}")
+
+    # Create results directory if it doesn't exist
+    os.makedirs('results', exist_ok=True)
 
     # 1. Convert PDF to a list of images
     all_page_images = pdf_to_images(pdf_path)
@@ -120,13 +162,23 @@ def process_pitch_deck(pdf_path: str):
     consolidated_document = json.dumps(final_structured_data, indent=2)
     print(consolidated_document)
 
-    # 5. Generate embeddings for the final consolidated document
+    with open('results/Consolidated_result.json', 'w') as f:
+        json.dump(final_structured_data, f, indent=2)
+
+    # 5. Convert to Markdown and save
+    print("\nConverting to Markdown and saving...")
+    markdown_content = json_to_markdown(final_structured_data)
+    with open('results/analysis_results.md', 'w') as f:
+        f.write(markdown_content)
+    print("Successfully saved Markdown analysis to results/analysis_results.md")
+
+    # 6. Generate embeddings for the final consolidated document
     print("\nGenerating embeddings for the consolidated document...")
     try:
         embeddings = generate_embeddings(consolidated_document)
         print(f"Successfully generated embeddings. Vector dimension: {len(embeddings)}")
 
-        # 6. Downstream: Store in a Vector Database (Placeholder)
+        # 7. Downstream: Store in a Vector Database (Placeholder)
         # This consolidated_document and its embeddings vector are now ready for storage.
         print("\nPipeline complete. Data is ready to be stored in a vector database.")
 
@@ -136,7 +188,8 @@ def process_pitch_deck(pdf_path: str):
 if __name__ == '__main__':
     try:
         configure_gemini()
-        pitch_deck_pdf_path = '/Users/ritikrajak/Desktop/Hackathon/pitch_decks_data/airbnb-pitch-deck.pdf'
+        # pitch_deck_pdf_path = '/Users/ritikrajak/Desktop/Hackathon/pitch_decks_data/airbnb-pitch-deck.pdf'
+        pitch_deck_pdf_path = "/Users/ritikrajak/Downloads/Company Data/14. Ziniosa/Ziniosa Pitch Deck.pdf"
 
         if not Path(pitch_deck_pdf_path).exists():
             print(f"Error: The file was not found at: {pitch_deck_pdf_path}")

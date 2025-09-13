@@ -1,9 +1,10 @@
-
 import json
 import os
 import re
 import google.generativeai as genai
 from dotenv import load_dotenv
+import time
+import functools
 load_dotenv()
 
 # --- Configuration ---
@@ -17,6 +18,28 @@ except KeyError:
     print("Error: GOOGLE_API_KEY environment variable not set.")
     print("Please set it to your Google AI API key and try again.")
     exit()
+
+def retry_with_backoff(retries=5, backoff_in_seconds=2):
+    """
+    Decorator for retrying a function with exponential backoff.
+    """
+    def rwb(f):
+        @functools.wraps(f)
+        def wrapper(*args, **kwargs):
+            x = 0
+            while True:
+                try:
+                    return f(*args, **kwargs)
+                except Exception as e:
+                    if x == retries:
+                        raise e
+                    else:
+                        sleep = backoff_in_seconds * 2 ** x
+                        print(f"Error in {f.__name__}: {e}. Retrying in {sleep} seconds.")
+                        time.sleep(sleep)
+                        x += 1
+        return wrapper
+    return rwb
 
 # --- Core Functions ---
 
@@ -32,13 +55,14 @@ def read_transcript(file_path: str) -> str:
         print(f"An error occurred while reading the file: {e}")
         return None
 
+@retry_with_backoff()
 def analyze_transcript_with_ai(transcript_content: str) -> list[dict]:
     """
     Analyzes the transcript content using Google's Gemini model
     to extract startup pitch details.
     """
     print("--- Sending request to Gemini API ---")
-    model = genai.GenerativeModel('gemini-2.5-pro')
+    model = genai.GenerativeModel('gemini-1.5-pro')
 
     prompt = f'''
     You are an expert AI analyst. Analyze the following transcript of a startup pitch competition.
@@ -122,4 +146,3 @@ if __name__ == "__main__":
             save_results(insights, result_file)
         else:
             print("Analysis returned no insights or an error occurred.")
-
